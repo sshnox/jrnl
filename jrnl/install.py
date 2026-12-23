@@ -32,10 +32,14 @@ from jrnl.upgrade import is_old_version
 
 
 def upgrade_config(config_data: dict, alt_config_path: str | None = None) -> None:
-    """Fill missing config defaults and refresh the version.
+    """Upgrade an existing config when a new jrnl version adds settings.
 
-    Save the updated config if writable. Supply alt_config_path when using
-    --config-file.
+    Fill in missing keys with their default values and update the stored
+    version if it differs from the current jrnl version. Save the config
+    if either changed. If the file is read-only, warn the user and keep
+    the updated values in memory for this session.
+
+    Supply alt_config_path when using an alternate config through --config-file.
     """
     default_config = get_default_config()
     missing_keys = set(default_config).difference(config_data)
